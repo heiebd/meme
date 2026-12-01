@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$LOAF — BreadCat Meme Coin | Pure Yeast &amp; Vibes</title>
+  <meta name="description" content="$LOAF is the freshest baked meme coin on-chain. Zero utility, 100% golden crust, community-owned." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Contract copied! Let's get this bread 🍞</div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">🍞</span>
+        <span class="brand-name" data-coin-name>$LOAF</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">Lore</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#how-to-buy">How to Buy</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-sm btn-secondary" data-link="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" class="btn btn-sm btn-primary" data-link="buy" target="_blank" rel="noopener noreferrer">Buy $LOAF</a>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <a href="#about">Lore</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#how-to-buy">How to Buy</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="btn btn-primary" data-link="buy" target="_blank" rel="noopener noreferrer">Buy $LOAF Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">🔥 Fresh Out The Oven &bull; 0% Tax &bull; LP Burned</div>
+          <h1>
+            Meet <span class="highlight" data-coin-ticker>$LOAF</span>:<br />
+            The Internet's<br />
+            Fluffiest Alpha.
+          </h1>
+          <p class="hero-subtitle">
+            No complicated whitepapers. No fake AI promises. Just one deeply toasted BreadCat sitting at 100% pure community vibes.
+          </p>
+
+          <!-- Contract Address Box -->
+          <div class="ca-box">
+            <span class="ca-label">CA:</span>
+            <code id="ca-text" class="ca-value">0xLOAF...9999BREADCAT42069</code>
+            <button id="copy-ca-btn" class="btn btn-sm btn-dark" type="button">Copy</button>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-lg btn-primary" data-link="buy" target="_blank" rel="noopener noreferrer">
+              🚀 Buy on DEX
+            </a>
+            <a href="#" class="btn btn-lg btn-secondary" data-link="chart" target="_blank" rel="noopener noreferrer">
+              📈 Live Chart
+            </a>
+            <a href="#" class="btn btn-lg btn-ghost" data-link="twitter" target="_blank" rel="noopener noreferrer">
+              𝕏 Twitter
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-num">1B</span>
+              <span class="stat-label">Total Supply</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">0/0</span>
+              <span class="stat-label">Buy / Sell Tax</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Baked &amp; Fair</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mascot Card -->
+        <div class="hero-mascot-wrap">
+          <div class="mascot-card">
+            <div class="mascot-top-bar">
+              <span class="status-dot"></span>
+              <span id="loaf-rank" class="rank-pill">Status: Warm Dough</span>
+              <span class="boop-score">Boops: <strong id="boop-count">0</strong></span>
+            </div>
+
+            <button id="boop-btn" class="mascot-stage" type="button" aria-label="Boop the BreadCat">
+              <!-- Custom Animated BreadCat SVG -->
+              <svg class="loaf-svg" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+                <!-- Drop shadow -->
+                <ellipse cx="130" cy="214" rx="82" ry="14" fill="rgba(24,24,27,0.16)" />
+                <!-- Ears -->
+                <polygon points="64,84 50,30 100,64" fill="#F4A261" stroke="#18181B" stroke-width="6" stroke-linejoin="round" />
+                <polygon points="68,74 58,42 88,64" fill="#FFB5A7" />
+                <polygon points="196,84 210,30 160,64" fill="#F4A261" stroke="#18181B" stroke-width="6" stroke-linejoin="round" />
+                <polygon points="192,74 202,42 172,64" fill="#FFB5A7" />
+
+                <!-- Tail -->
+                <path d="M204 166 C236 164, 242 126, 220 120 C206 116, 200 136, 208 144" fill="none" stroke="#18181B" stroke-width="14" stroke-linecap="round" />
+                <path d="M204 166 C236 164, 242 126, 220 120 C206 116, 200 136, 208 144" fill="none" stroke="#E76F51" stroke-width="8" stroke-linecap="round" />
+
+                <!-- Loaf Body -->
+                <path d="M44 136 C44 64, 216 64, 216 136 L220 184 C220 202, 40 202, 40 184 Z" fill="#F4A261" stroke="#18181B" stroke-width="6" />
+                <!-- Top Golden Crust -->
+                <path d="M56 105 C80 72, 180 72, 204 105 C180 94, 80 94, 56 105 Z" fill="#E76F51" opacity="0.55" />
+                <!-- Bread Score Marks -->
+                <path d="M104 78 Q115 92 124 82" fill="none" stroke="#9C4221" stroke-width="5" stroke-linecap="round" />
+                <path d="M138 78 Q149 92 158 82" fill="none" stroke="#9C4221" stroke-width="5" stroke-linecap="round" />
+
+                <!-- Cool Sunglasses -->
+                <g class="shades">
+                  <rect x="64" y="112" width="56" height="30" rx="8" fill="#18181B" />
+                  <rect x="140" y="112" width="56" height="30" rx="8" fill="#18181B" />
+                  <rect x="116" y="120" width="28" height="8" fill="#18181B" />
+                  <line x1="74" y1="118" x2="88" y2="134" stroke="#4CC9F0" stroke-width="4" stroke-linecap="round" />
+                  <line x1="150" y1="118" x2="164" y2="134" stroke="#4CC9F0" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- Blushing Cheeks -->
+                <ellipse cx="70" cy="152" rx="11" ry="6" fill="#FF758F" opacity="0.7" />
+                <ellipse cx="190" cy="152" rx="11" ry="6" fill="#FF758F" opacity="0.7" />
+
+                <!-- Cute Cat Mouth & Whiskers -->
+                <path d="M116 152 Q123 162 130 152 Q137 162 144 152" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <polygon points="125,144 135,144 130,150" fill="#FF758F" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+
+                <line x1="34" y1="138" x2="58" y2="142" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="32" y1="152" x2="58" y2="152" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="226" y1="138" x2="202" y2="142" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="228" y1="152" x2="202" y2="152" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Paws tucked under loaf -->
+                <ellipse cx="86" cy="196" rx="16" ry="9" fill="#FFE8D6" stroke="#18181B" stroke-width="4.5" />
+                <ellipse cx="174" cy="196" rx="16" ry="9" fill="#FFE8D6" stroke="#18181B" stroke-width="4.5" />
+              </svg>
+              <span class="boop-hint">👆 Click to Boop the Loaf!</span>
+            </button>
+
+            <p id="loaf-quote" class="mascot-quote">"In crust we trust. Keep clicking, baker."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Marquee Banner -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>🍞 $LOAF TO THE BAKERY</span>
+        <span>⚡ 0% BUY/SELL TAX</span>
+        <span>🔥 LP BURNED FOREVER</span>
+        <span>🐱 PURE MEME ENERGY</span>
+        <span>🚀 NO PRESALE NO VCs</span>
+        <span>🍞 $LOAF TO THE BAKERY</span>
+        <span>⚡ 0% BUY/SELL TAX</span>
+        <span>🔥 LP BURNED FOREVER</span>
+        <span>🐱 PURE MEME ENERGY</span>
+        <span>🚀 NO PRESALE NO VCs</span>
+      </div>
+    </div>
+
+    <!-- Lore / About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">THE LORE</span>
+          <h2>Why Did We Bake $LOAF?</h2>
+        </div>
+
+        <div class="lore-grid">
+          <article class="card card-yellow">
+            <div class="card-icon">🐱</div>
+            <h3>Zero Fake Utility</h3>
+            <p>
+              Tired of coins pretending to build a quantum AI Layer-9 metaverse? Same. $LOAF is honest: it's a cat shaped like bread.
+            </p>
+          </article>
+
+          <article class="card card-pink">
+            <div class="card-icon">🔥</div>
+            <h3>Fair Launch Only</h3>
+            <p>
+              No insider allocations, no shady VC unlocks, and no team wallets waiting to dump. Everyone enters the bakery through the same door.
+            </p>
+          </article>
+
+          <article class="card card-mint">
+            <div class="card-icon">🎨</div>
+            <h3>Built For Memes</h3>
+            <p>
+              Open-source meme lore, community raids, sticker packs, and pure internet culture. If it makes the timeline laugh, it ships.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TOKENOMICS</span>
+          <h2>Simple Math, Crisp Crust</h2>
+          <p>No confusing vesting schedules. Just clean numbers you can verify on-chain.</p>
+        </div>
+
+        <div class="tokenomics-grid">
+          <div class="card token-visual">
+            <div class="donut-chart" aria-label="Token supply distribution chart">
+              <div class="donut-hole">
+                <strong>1,000,000,000</strong>
+                <span>$LOAF Supply</span>
+              </div>
+            </div>
+            <ul class="legend">
+              <li><span class="dot dot-1"></span> 90% Liquidity Pool (Burned)</li>
+              <li><span class="dot dot-2"></span> 5% CEX &amp; Marketing Treasury</li>
+              <li><span class="dot dot-3"></span> 5% Community Meme Rewards</li>
+            </ul>
+          </div>
+
+          <div class="token-cards">
+            <div class="mini-stat-card">
+              <span class="mini-label">Tax (Buy / Sell)</span>
+              <strong class="mini-val">0% / 0%</strong>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-label">Liquidity Status</span>
+              <strong class="mini-val">Burned 🔥</strong>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-label">Contract Ownership</span>
+              <strong class="mini-val">Renounced ✅</strong>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-label">Ticker</span>
+              <strong class="mini-val" data-coin-ticker>$LOAF</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Buy -->
+    <section id="how-to-buy" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">GET THE BREAD</span>
+          <h2>How to Buy in 3 Steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card step-card">
+            <span class="step-num">01</span>
+            <h3>Get a Wallet</h3>
+            <p>Download Phantom, MetaMask, or your favorite self-custody wallet on mobile or Chrome.</p>
+          </div>
+
+          <div class="card step-card">
+            <span class="step-num">02</span>
+            <h3>Load Native Gas</h3>
+            <p>Top up with SOL, ETH, or BASE depending on your launch chain so you can swap seamlessly.</p>
+          </div>
+
+          <div class="card step-card">
+            <span class="step-num">03</span>
+            <h3>Swap for $LOAF</h3>
+            <p>Paste the verified Contract Address into Raydium / Uniswap / Jupiter and hit Swap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">BAKERY PLAN</span>
+          <h2>The Roadmap</h2>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="card phase-card">
+            <span class="phase-badge">Phase 1: Mixing Dough</span>
+            <ul>
+              <li>✅ Fair launch &amp; LP burn</li>
+              <li>✅ Website &amp; meme kit live</li>
+              <li>✅ First 1,000 BreadCats</li>
+            </ul>
+          </div>
+
+          <div class="card phase-card">
+            <span class="phase-badge">Phase 2: Rising Fast</span>
+            <ul>
+              <li>🔄 CoinGecko &amp; CMC listings</li>
+              <li>🔄 Community meme contests</li>
+              <li>🔄 Trending on DexScreener</li>
+            </ul>
+          </div>
+
+          <div class="card phase-card">
+            <span class="phase-badge">Phase 3: Golden Crust</span>
+            <ul>
+              <li>🍞 Tier-2 &amp; Tier-1 CEX outreach</li>
+              <li>🍞 BreadCat merch &amp; sticker drops</li>
+              <li>🍞 Global Bakery Takeover</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-header">
+          <span class="section-tag">FAQ</span>
+          <h2>Got Questions?</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is $LOAF?</summary>
+            <p>$LOAF is a community-driven meme coin created purely for entertainment, internet culture, and good vibes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there any buy or sell tax?</summary>
+            <p>Nope! 0% buy tax and 0% sell tax. Keep all your crumbs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I verify the official contract?</summary>
+            <p>Always copy the Contract Address directly from this page or pinned messages inside our official Telegram and X.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-badge">🍞</span>
+        <strong data-coin-name>$LOAF</strong>
+      </div>
+
+      <div class="footer-links">
+        <a href="#" data-link="twitter" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+        <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" data-link="chart" target="_blank" rel="noopener noreferrer">DexScreener</a>
+      </div>
+
+      <p class="disclaimer">
+        Disclaimer: $LOAF is a meme coin with no intrinsic value or expectation of financial return. Nothing on this website is financial advice. Always DYOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
